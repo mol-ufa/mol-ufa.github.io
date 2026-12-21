@@ -15,6 +15,13 @@ ext='webp' if data.startswith(b'RIFF') else 'png' if data.startswith(b'\x89PNG')
 (out/'cover').replace(out/('cover.'+ext))
 page=page.replace(photo,'https://mol-ufa.github.io/cover.'+ext).replace('href="/dept/molodezhnyy-otdel"','href="https://www.eparhia-ufa.ru/dept/molodezhnyy-otdel"')
 page=page.replace(origin+'/dept/', 'https://www.eparhia-ufa.ru/dept/')
+if '<h1>Православная молодёжь Уфимской епархии ' in page:
+    page = page.replace(' · Уфимская епархия</title>', '</title>')
+    page = page.replace('<small>Уфимская епархия</small>', '<small>Наши соцсети</small>')
+    page = page.replace('молодёжь Уфимской епархии <svg', 'молодёжь <svg')
+    page = page.replace('</svg></h1>', '</svg><span>Уфимской епархии</span></h1>')
+    page = page.replace('</style>', 'h1{font-size:9.4cqw}h1 svg{width:20cqw}h1 span{display:block;font-size:6.8cqw;letter-spacing:-.04em;margin-top:5px;color:var(--blue)}</style>')
+    page = page.replace('alt="Молодёжный отдел Уфимской епархии"', 'alt="Православная молодёжь Уфимской епархии"')
 assert origin not in page
 (out/'index.html').write_text(page,encoding='utf8')
 
